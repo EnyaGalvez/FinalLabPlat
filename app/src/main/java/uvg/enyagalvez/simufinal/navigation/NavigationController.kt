@@ -5,10 +5,11 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
+import uvg.enyagalvez.simufinal.data.Crypto
 import uvg.enyagalvez.simufinal.screens.assetslist.AssetsListRoute
 import uvg.enyagalvez.simufinal.screens.assetslist.AssetsListScreen
-import uvg.enyagalvez.simufinal.screens.detail.ProfileRoute
 import uvg.enyagalvez.simufinal.screens.detail.DetailScreen
+import uvg.enyagalvez.simufinal.screens.detail.ProfileRoute
 
 @Composable
 fun NavigationController() {
@@ -20,16 +21,31 @@ fun NavigationController() {
     ) {
         composable<AssetsListRoute> {
             AssetsListScreen(
-                onAssetClick = { assetName ->
-                    navController.navigate(ProfileRoute(assetName = assetName))
+                onAssetClick = { crypto ->
+                    navController.navigate(
+                        ProfileRoute(
+                            assetName = crypto.name,
+                            symbol = crypto.symbol,
+                            price = crypto.price,
+                            perChange = crypto.perChange
+                        )
+                    )
                 }
             )
         }
 
         composable<ProfileRoute> { backStackEntry ->
-            val detailRoute = backStackEntry.toRoute<ProfileRoute>()
+            val profileRoute = backStackEntry.toRoute<ProfileRoute>()
+
+            val crypto = Crypto(
+                name = profileRoute.assetName,
+                symbol = profileRoute.symbol,
+                price = profileRoute.price,
+                perChange = profileRoute.perChange
+            )
+
             DetailScreen(
-                assetName = detailRoute.assetName,
+                assetDataInfo = crypto,
                 onBackClick = {
                     navController.navigateUp()
                 }

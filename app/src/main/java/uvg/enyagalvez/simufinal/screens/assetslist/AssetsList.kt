@@ -36,7 +36,7 @@ import uvg.enyagalvez.simufinal.data.Crypto
 
 @Composable
 fun AssetsListScreen(
-    onAssetClick: (String) -> Unit,
+    onAssetClick: (Crypto) -> Unit,
     viewModel: AssetsListViewModel = viewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -96,7 +96,7 @@ fun AssetsListScreen(
                     items(items = assets, key = { it.name }) { asset ->
                         AssetData(
                             assetData = asset,
-                            onClick = { onAssetClick(asset.name) }
+                            onClick = { onAssetClick(asset) }
                         )
                     }
                 }
